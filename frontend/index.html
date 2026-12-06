@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Handwritten Digit Recognizer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>&#9999;&#65039; AI Handwritten Digit Recognizer</h1>
+    <p class="sub">Draw a digit from <strong>0 to 9</strong> in the box. A real machine-learning
+      model (Support Vector Classifier, trained on 1,797 handwritten digits)
+      will guess what you drew &mdash; and tell you how sure it is.</p>
+
+    <div class="layout">
+      <section class="draw-panel">
+        <canvas id="pad" width="280" height="280"></canvas>
+        <div class="buttons">
+          <button id="predictBtn" class="primary">Predict</button>
+          <button id="clearBtn">Clear</button>
+          <button id="sampleBtn" title="Load a real digit from the test set">Try a sample</button>
+        </div>
+        <p class="hint">Tip: draw big, in the middle, like you would on paper.
+          Thin strokes work best. The model sees your drawing as an 8&times;8 grid.</p>
+      </section>
+
+      <section class="result-panel">
+        <div id="placeholder" class="placeholder">Your prediction will appear here.</div>
+        <div id="result" class="result" hidden>
+          <div class="big-digit" id="bigDigit">?</div>
+          <div class="confidence">
+            <span>Confidence: <strong id="confText">&ndash;</strong></span>
+            <div class="bar"><div id="confBar"></div></div>
+          </div>
+          <h2>Top guesses</h2>
+          <ol id="topList" class="top-list"></ol>
+        </div>
+        <p id="error" class="error" hidden></p>
+      </section>
+    </div>
+
+    <details class="model-info">
+      <summary>How the AI works</summary>
+      <p id="modelInfoText">Loading model info&hellip;</p>
+    </details>
+
+    <footer>Built with FastAPI + scikit-learn. Everything runs locally &mdash; no data leaves your machine.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
